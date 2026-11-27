@@ -16,7 +16,6 @@
 
 
 
-
 // function twod_to_oned maps two-dimensional indices to a one-dimensional one 
 // it takes in input:
 // - the two indices row and col of a two dimensional data structure
@@ -106,7 +105,7 @@ void get_row(int r, const std::vector<int>& in, std::vector<int>& out){
 
     //loops through 0 to row_len - 1, this goes through each column of the row
     //can then use the twod_to_oned function to index the input vector
-    //then places the respective elements into the output function using push_back from in
+    //then places the respective elements into the output vector using push_back from in
     for(int i = 0; i < row_len; i++){
         out.push_back(in[twod_to_oned(r, i, row_len)]);
     }
@@ -134,7 +133,7 @@ void get_col(int c, const std::vector<int>& in, std::vector<int>& out){
 
     //loops through 0 to column_len - 1, this goes through each row of the column
     //can then use the twod_to_oned function to index the input vector
-    //then places the respective elements into the output function using push_back from in
+    //then places the respective elements into the output vector using push_back from in
     for(int i = 0; i < column_len; i++){
         out.push_back(in[twod_to_oned(i, c, column_len)]);
     }
@@ -166,8 +165,8 @@ void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
 
     //finds the starting row and starting column of the subsquare
 
-    //row would be (sub%subsquare_len)*subsquare_len
-    //column would be (sub%subsquare_len)*subsquare_len
+    //row would be (subs/subsquare_len)*subsquare_len
+    //column would be (subs%subsquare_len)*subsquare_len
     int start_row = (subs/subsquare_len)*subsquare_len;
     int start_column = (subs%subsquare_len)*subsquare_len;
 
@@ -179,7 +178,7 @@ void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
     //using the starting index
 
     //can then use the twod_to_oned function to index the input vector
-    //then places the respective elements into the output function using push_back from in
+    //then places the respective elements into the output vector using push_back from in
     for(int i = 0; i < subsquare_len; i++){
         for(int j = 0; j < subsquare_len; j++){
             out.push_back(in[twod_to_oned(start_row + i, start_column + j, column_len)]);
@@ -224,7 +223,6 @@ bool valid_sudoku(const std::vector<int>& g){
 
 
     // for each subsquare...
-    //sqrt side as there are only sqrt(side) subsquares
     for(int i = 0; i < side; i++){
         seq.clear();
         get_subsq(i, g, seq);
